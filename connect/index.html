@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Etherpico</title>
+<!-- The WebUSB landing page. The board advertises this URL in its USB
+     descriptors; a Chromium browser running on the host shows "Go to
+     https://…/connect/" when the board is plugged in, and a click lands here.
+     Chrome accepts only an https landing page, so this lives on the web
+     (GitHub Pages from docs/) rather than on the board. All it does is send
+     the browser on to the board's own connect page, which has the help text
+     and the address fallback. Nothing from here is needed by the dashboard. -->
+<meta name="robots" content="noindex">
+<style>
+:root{--surface:#F7F5F0;--surface-2:#EFECE3;--ink:#1C1B18;--ink-2:#5A564B;--ink-3:#8A867A;--accent:#8A6F1F;--on-accent:#FFFFFF;--border:#F3E7C2}
+@media (prefers-color-scheme:dark){:root{--surface:#1C1B18;--surface-2:#26241F;--ink:#F7F5F0;--ink-2:#C9C3B3;--ink-3:#8A867A;--accent:#EBC759;--on-accent:#1C1B18;--border:#3A362C}}
+body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:34em;margin:0 auto;padding:2.5em 1.25em 3em}
+h1{font-size:1.6em;margin:0 0 .25em}
+p{margin:.6em 0}
+.sub{color:var(--ink-2)}
+.btn{display:block;text-align:center;padding:.9em 1.2em;margin:1.4em 0 .6em;border-radius:.6em;background:var(--accent);color:var(--on-accent);font-weight:600;text-decoration:none;font-size:1.1em}
+code{font:.95em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-all}
+.help{margin-top:2em;padding-top:1.2em;border-top:1px solid var(--border);color:var(--ink-2);font-size:.95em}
+small{color:var(--ink-3)}
+</style>
+</head>
+<body>
+<main>
+<h1>Etherpico</h1>
+<p class="sub">Taking you to the board you just plugged in&hellip;</p>
+<a class="btn" href="http://192.168.7.1/portal.html">Open the board</a>
+<p class="sub">Address: <code>http://192.168.7.1/</code> &mdash; on a Mac or Linux, <code>http://etherpico.local/</code> works too. Windows does not reliably resolve that name.</p>
+<section class="help">
+<p>The board is a USB network device. Its dashboard runs on the board itself and is reached over the USB link, so it has no page on the internet except this one, which only points the way.</p>
+<p>If the button leads nowhere, the USB link may still be coming up: wait a few seconds and try again.</p>
+</section>
+<p><small>This page is static and keeps no data.</small></p>
+</main>
+<script>
+/* Chrome upgrades a typed http URL to https first; a navigation we start does
+ * not get that treatment, so the board's plain-http page loads directly. */
+setTimeout(function () { location.replace('http://192.168.7.1/portal.html?host=etherpico.local'); }, 600);
+</script>
+</body>
+</html>
